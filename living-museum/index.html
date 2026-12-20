@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Living Museum</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Living Museum</h1>
+        <p>Give life to the most breathtaking compositions</p>
+    </header>
+
+    <h2 id="room-name"></h2>
+    <section id="welcome">
+        <p class="lead">Experience art in a way you never expected.</p>
+        <p>Stir the water, blow through the trees, let the night revive. 
+            <br> Choose a room to begin with the experience.</p>
+        <div id="lobby-doors"></div>
+    </section>
+
+    <div id="doors"></div>
+
+    <button id="map-button" aria-label="Open the museum map">
+        <span>Map</span>
+    </button>
+
+    <dialog id="map-dialog" aria-label="Museum map">
+        <h2>Museum Map</h2>
+        <p>Explore the museum and navigate between rooms. 
+            Your position is indicated by the red dot.</p>
+        <div id="map"></div>
+        <form method="dialog">
+            <button type="submit" aria-label="Close the museum map">Stay here</button>
+        </form>
+    </dialog>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

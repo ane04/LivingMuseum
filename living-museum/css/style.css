@@ -1,0 +1,304 @@
+/* Mobile-first layout; wider screens get a side panel. */
+:root {
+  --bg: #111017;
+  --card: #1d1b26;
+  --text: #f3f4f0;
+  --gold: #d9b35f;
+}
+
+header h1 {
+  margin: 0;
+  color: var(--gold);
+}
+
+header p {
+  margin: 0 0 1rem;
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, serif;
+  line-height: 1.5;
+}
+
+button {
+  min-height: 44px; /* comfortable touch target */
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--gold);
+  border-radius: 2rem;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+/* Museum navigation */
+[hidden] {
+  display: none !important;
+}
+
+#welcome {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 65dvh;
+    text-align: center;
+}
+
+/* Map container */
+#map {
+  width: 100%;
+  max-width: 36rem;
+  margin: 1.5rem auto;
+}
+
+#map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Rooms */
+#map .map-room-fill {
+  stroke: none;
+}
+
+
+/* Walls */
+#map .map-wall {
+  stroke: #25232b;
+  stroke-width: 3;
+  stroke-linecap: square;
+  pointer-events: none;
+}
+
+#map .map-label {
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-weight: bold;
+  fill: var(--text);
+
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+#map .map-room {
+    outline: none;
+}
+
+/* Current room */
+#map .map-room.here .map-room-fill {
+  filter: brightness(1.12);
+}
+
+#map .map-room.here .map-label {
+  fill: #7a5010;
+}
+
+/* Adjacent rooms */
+#map .map-room.near {
+  cursor: pointer;
+}
+
+#map .map-room.near:hover .map-room-fill {
+  filter: brightness(1.15);
+}
+
+#map .map-room.near:focus-visible .map-room-fill{
+  outline: none;
+}
+
+/* Distant rooms */
+#map .map-room.far {
+  opacity: 0.45;
+}
+
+/* Current position marker */
+#map .you-are-here {
+  fill: #be7b0f;
+  stroke: #be7b0f;
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+/* Destination */
+#map .map-room.target {
+  fill: #a15b16;
+  text-decoration: underline;
+}
+
+/* Map button and pop-up map */
+#map-button {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--card);
+}
+
+#map text {
+  fill: var(--text);
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+#map-dialog {
+  width: min(94vw, 40rem);
+  background: var(--bg);
+  color: var(--text);
+  border: 3px solid var(--gold);
+  border-radius: 1rem;
+  text-align: center;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+/* Container for the Lobby doors */
+
+#lobby-doors {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: clamp(0.75rem, 3vw, 2rem);
+
+    width: 100%;
+    max-width: 1100px;
+    margin: 3rem auto;
+    margin-top: clamp(1rem, 5dvh, 3rem);
+}
+
+/* Individual doorway */
+
+.door-glimpse {
+    position: relative;
+    display: block;
+
+    width: clamp(100px, 18vw, 240px);
+    height: auto;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-sizing: border-box;
+
+    border: 8px solid #574333;
+    border-radius: 50% 50% 0 0;
+
+    background: #26251b;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Painting visible through the doorway */
+
+.door-glimpse img{
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+    filter: brightness(0.65);
+
+    transition: filter 0.3s ease;
+}
+
+/* Room name */
+
+.door-label {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    padding: 1rem;
+
+    background: rgba(0, 0, 0, 0.65);
+
+    color: #f1ece0;
+    text-align: center;
+
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Hover effects */
+
+.lobby-door:hover {
+    transform: translateY(-5px);
+}
+
+.lobby-door:hover .door-glimpse {
+    filter: brightness(1);
+}
+
+.lobby-door:focus-visible {
+    outline: 3px solid #d9b35f;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lobby-door,
+    .door-glimpse {
+        transition: none;
+    }
+}
+
+@media (max-width: 600px) {
+
+      #welcome {
+      min-height: 70dvh;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    #welcome p {
+      margin: 0.4rem 0;
+    }
+
+    #lobby-doors {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+
+      flex-wrap: nowrap;
+      gap: 0.5rem;
+
+      width: 100%;
+      margin-top: clamp(1rem, 4dvh, 2rem);
+    }
+
+    .door-glimpse {
+      width: min(27vw, 16dvh);
+      aspect-ratio: 2 / 3;
+      height: auto;
+
+      flex-shrink: 1;
+      min-width: 0;
+      border-width: 5px;
+    }
+
+    .door-label {
+      font-size: clamp(0.65rem, 2.5vw, 0.9rem);
+      padding: 0.4rem 0.2rem;
+    }
+}
