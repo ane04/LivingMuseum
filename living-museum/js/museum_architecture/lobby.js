@@ -3,7 +3,7 @@ import { ROOMS, CORRIDORS } from './config.js';
 /** Display the museum lobby. */
 export function showLobby() {
     document.getElementById('welcome').hidden = false;
-    //document.querySelector('main').hidden = true;
+    document.querySelector('main').hidden = true;
 }
 
 export function addGlimpse() {

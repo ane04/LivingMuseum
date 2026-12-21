@@ -4,11 +4,19 @@
  */
 export const ROOMS = Object.freeze({
     lobby: { name: 'Lobby', color: '#b0c8d8' },
-    water: {name: 'Water', color: '#8fc8d8', glimpse: 'images/the-great-wave-off-kanagawa.jpg', query: 'water', match: /water|sea|river|pond|boat/i},
-    landscapes: { name: 'Landscapes', color: '#b8c99a', glimpse: 'images/wheat-field-with-cypresses.jpg', query: 'landscape', match: /landscape|tree|field/i },
-    flowers: { name: 'Flowers', color: '#cb7bcbe1', glimpse: 'images/basket-of-flowers.jpg', query: 'flowers', match: /flower|garden/i },
-    portraits: { name: 'Portraits', color: '#e4b78d', glimpse: 'images/portrait.jpg', query: 'portrait', match: /portrait/i }
+    water: {name: 'Water', color: '#8fc8d8', glimpse: 'images/water/the-great-wave-off-kanagawa.jpg', imageFolder: 'images/water'},
+    landscapes: { name: 'Landscapes', color: '#b8c99a', glimpse: 'images/landscapes/wheat-field-with-cypresses.jpg', imageFolder: 'images/landscapes'},
+    flowers: { name: 'Flowers', color: '#cb7bcbe1', glimpse: 'images/flowers/basket-of-flowers.jpg', imageFolder: 'images/flowers'},
+    portraits: { name: 'Portraits', color: '#e4b78d', glimpse: 'images/portraits/portrait.jpg', imageFolder: 'images/portraits'}
 })
+
+/** Paintings belonging to each room. */
+export const PAINTINGS = {
+    water: ['the-great-wave-off-kanagawa.jpg', 'water-lilies.jpg'],
+    flowers: ['basket-of-flowers.jpg', 'sunflowers.jpg'],
+    landscapes: ['cypresses.jpg', 'wheat-field-with-cypresses.jpg'],
+    portraits: ['portrait1.jpg', 'portrait2.jpg', 'portrait3.jpg']
+};
 
 /** Each pair is a doorway that works in both directions. */
 export const CORRIDORS = Object.freeze([

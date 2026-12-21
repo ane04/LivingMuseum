@@ -56,6 +56,11 @@ button[aria-pressed="true"] {
     text-align: center;
 }
 
+.lead {
+  font-size: clamp(1.6rem, 6vw, 3rem);
+  color: var(--gold);
+}
+
 /* Map container */
 #map {
   width: 100%;
@@ -200,9 +205,14 @@ dialog::backdrop {
     border: 8px solid #574333;
     border-radius: 50% 50% 0 0;
 
+    animation: glow 4s ease-in-out infinite alternate;
     background: #26251b;
     text-decoration: none;
     cursor: pointer;
+}
+
+@keyframes glow {
+  to { box-shadow: 0 0 2rem rgba(247, 211, 8, 0.55); }
 }
 
 /* Painting visible through the doorway */
@@ -254,6 +264,62 @@ dialog::backdrop {
 .lobby-door:focus-visible {
     outline: 3px solid #d9b35f;
     outline-offset: 4px;
+}
+
+#exhibition {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 75dvh;
+    padding: 2rem;
+}
+
+#floor {
+    width: min(80vw, 700px);
+    height: 130px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: grab;
+    user-select: none;
+    touch-action: pan-y;
+}
+
+#floor:active {
+    cursor: grabbing;
+}
+
+#swipe-instruction {
+    color: #efede8;
+    font-family: Georgia, serif;
+    font-size: 0.9rem;
+    pointer-events: none;
+}
+
+.frame {
+    display: inline-flex;
+    width: fit-content;
+    height: fit-content;
+
+    padding: 12px;
+    border: 6px ridge #d9b35f;
+    background: #574333;
+
+    box-sizing: border-box;
+}
+
+#canvas {
+    display: block;
+
+    max-width: 80vw;
+    max-height: 65dvh;
+
+    width: auto;
+    height: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
